@@ -114,7 +114,7 @@ export function buildIncidentEmail(input: {
     `Event time: ${input.occurredAt}`,
     input.details || "No additional details are available.",
     "OWLERT — Always watching. Always alert.",
-  ].join("\\n");
+  ].join("\n");
 
   return { subject, html, text };
 }
