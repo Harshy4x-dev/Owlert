@@ -41,5 +41,3 @@ drops.forEach((d,i)=>{for(let k=0;k<12;k++){bx.globalAlpha=.3*(1-k/12);bx.fillTe
 rain();if(!calm)setInterval(rain,80);
 addEventListener('hashchange',go);go();
 $('li').src=document.querySelector('nav img').src;setTimeout(()=>$('ld')&&$('ld').remove(),3300);
-$('af').onsubmit=e=>{e.preventDefault();e.target.reset();location.hash='overview'};
-let n=24;$('f').onsubmit=e=>{e.preventDefault();const v=$('u').value.trim();if(!v)return;const li=document.createElement('li'),d=document.createElement('div'),sm=document.createElement('small'),b=document.createElement('span');d.textContent='New monitor';sm.textContent=v;d.append(sm);b.className='s mu';b.textContent='○ Demo only';li.append(d,b);$('list').append(li);$('t').textContent=++n;$('m').textContent='Added to this preview. Nothing is being checked.';$('u').value=''};
