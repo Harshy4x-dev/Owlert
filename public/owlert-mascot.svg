@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Owlert mascot, a cute owl wearing headphones">
+  <path d="M45 70 40 25 80 48Q100 42 120 48L160 25 155 70Q172 95 168 130Q160 184 100 184T32 130Q28 95 45 70Z" fill="#FF7626"/>
+  <ellipse cx="100" cy="145" rx="42" ry="34" fill="#FFD9A8"/>
+  <g fill="#fff">
+    <circle cx="72" cy="94" r="28"/>
+    <circle cx="128" cy="94" r="28"/>
+  </g>
+  <g fill="#17191B">
+    <circle cx="75" cy="96" r="15"/>
+    <circle cx="125" cy="96" r="15"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="81" cy="89" r="6"/>
+    <circle cx="131" cy="89" r="6"/>
+  </g>
+  <path d="M88 116h24l-12 16Z" fill="#E9B66D"/>
+  <path d="M30 100C25 5 175 5 170 100" fill="none" stroke="#2b2e33" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#2b2e33">
+    <rect x="17" y="85" width="24" height="44" rx="12"/>
+    <rect x="159" y="85" width="24" height="44" rx="12"/>
+  </g>
+</svg>
