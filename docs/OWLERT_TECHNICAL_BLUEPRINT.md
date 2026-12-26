@@ -122,7 +122,8 @@ This is a release blocker, not a later enhancement.
 - `public/owlert-auth.js` connects directly to Supabase Auth and reads/writes OWLERT monitor rows using the public publishable key. Public keys are expected to be public, but all data access must remain protected by verified RLS and server-side authorization.
 - `workers/monitor-engine.js` contains an early scheduled handler and a basic monitoring loop.
 - The worker's current `safeUrl` check uses hostname string checks and does not bind resolved DNS to the actual connection.
-- The worker uses `redirect: "follow"`, so redirect destinations are not revalidated.
+- The worker uses `redirect: "follow"`, so the application does not explicitly inspect and revalidate each redirect before following it. Change to manual redirect handling and revalidate every hop.
+- Cloudflare's deployed global `fetch()` has platform protections that block direct IP-literal requests and hostnames resolving to private, loopback, link-local, broadcast or internal Cloudflare ranges. These are useful defense-in-depth, but they do not replace OWLERT's URL policy, redirect-by-redirect validation, adversarial testing and verified egress design. See [Cloudflare outbound fetch IP protections](https://developers.cloudflare.com/workers/runtime-apis/fetch/#outbound-fetch-ip-protections).
 - `lib/email.ts` contains a server-side Resend helper.
 - No application API route, automated test suite, package lockfile, or Cloudflare Worker configuration file appeared in the audited repository tree. Reconfirm before adding any.
 
@@ -138,6 +139,7 @@ This is a release blocker, not a later enhancement.
 
 - Account contains Workers named `owlert` and `owlert-monitor-engine`.
 - `owlert-monitor-engine` currently has no Cron schedules, no listed secrets and no configured resource bindings.
+- Its deployed metadata reports it was last deployed from a dashboard template, so it is not yet demonstrably released from the audited GitHub source.
 - Therefore its scheduled handler is not scheduled to run, and the Worker lacks the required Supabase service-role secret/binding.
 - The source code and deployed configuration must be reconciled before declaring monitoring operational.
 - The `owlert` application Worker is a separate deployed resource; do not assume it is the monitor engine.
@@ -145,6 +147,12 @@ This is a release blocker, not a later enhancement.
 ### Security advisory context
 
 The shared Supabase project currently reports security advisor warnings for a PAXORA wallet SECURITY DEFINER function exposed to anonymous/authenticated execution and disabled leaked-password protection. These are shared-project findings, not OWLERT-specific code findings. Do not modify unrelated PAXORA functions as part of OWLERT work.
+
+### CI baseline added during the initial audit
+
+- Added `.github/workflows/ci.yml` to run lint, TypeScript checking and a production build on pushes and pull requests to `main`.
+- The first run reached the lint step and failed because `eslint.config.mjs` imported Next.js ESLint flat-config modules without their `.js` extensions.
+- Corrected both imports in commit `e8e4ec3`. A post-fix run has not yet been observed, so lint/typecheck/build are not yet marked passing.
 
 ## 7. Delivery sequence and quality gates
 
