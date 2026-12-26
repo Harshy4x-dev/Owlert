@@ -68,7 +68,7 @@ Hybrid autonomy is the approved Pro behavior.
 ### Application
 - Existing repository: `Harshy4x-dev/Owlert`.
 - Existing framework: Next.js 15, React 19, TypeScript and Tailwind CSS.
-- Preserve the existing Gold Wing identity and Midnight Ember visual direction (dark/light support, ember and gold accents). Do not replace the brand with a generic dashboard.
+- Preserve the user's locked visual source of truth: `docs/OWLERT_VISUAL_SOURCE_OF_TRUTH.md`, based on the uploaded `OWLERT website and API monitoring.html`. Do not redesign, recolor, reinterpret, simplify, or replace its layout, typography, spacing, dark/light themes, starfield opening, interactive 3D globe, glass effects, navigation, section order, or responsive behavior. Integrate backend functionality into that interface incrementally; keep all sample data explicitly labelled.
 
 ### Backend and monitoring
 - Cloudflare Workers are the proposed execution platform for monitoring jobs and backend services.
